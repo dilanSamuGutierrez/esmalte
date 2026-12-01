@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --color-fondo: #eef2f1;
+  --color-papel: #ffffff;
+  --color-tinta: #0f2630;
+  --color-noche: #0a1b22;
+  --color-suave: #56696f;
+  --color-linea: #d3dddb;
+  --color-acento: #ee7a64;
+  --color-bruma: #d8e8e4;
+  --font-sans: var(--fuente-sans), system-ui, sans-serif;
+  --font-titulo: var(--fuente-titulo), system-ui, sans-serif;
+  --font-mono: var(--fuente-mono), ui-monospace, monospace;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background: var(--color-fondo);
+  color: var(--color-tinta);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+::selection {
+  background: var(--color-acento);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 3px;
+}
+
+/* Títulos con tracking negativo fuerte (carácter de la referencia) */
+.titulo {
+  font-family: var(--font-titulo);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 0.96;
+}
+
+/* Entradas sin parpadeo: solo se ocultan si hay JS y movimiento permitido */
+.js [data-revelar] {
+  opacity: 0;
+}
+
+.marca-agua {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--color-bruma) 55%, transparent), transparent 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bordes-suaves {
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
